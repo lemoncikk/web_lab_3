@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:cc="jakarta.faces.composite">
+
+    <cc:interface>
+        <cc:attribute name="value" required="true"/>
+        <cc:attribute name="label" default="Введите координату Y:"/>
+        <cc:editableValueHolder name="field" targets="field"/>
+    </cc:interface>
+
+    <cc:implementation>
+        <div class="field">
+            <h:outputLabel for="field" value="#{cc.attrs.label}"/>
+            <h:inputText id="field" value="#{cc.attrs.value}"
+                         required="true"
+                         requiredMessage="Введите Y">
+                <f:passThroughAttribute name="placeholder" value="-2.0"/>
+                <f:passThroughAttribute name="pattern" value="-?[0-9]+(\.[0-9]+)?"/>
+                <f:passThroughAttribute name="title" value="Число от -3 до 3"/>
+                <f:passThroughAttribute name="inputmode" value="decimal"/>
+            </h:inputText>
+            <h:message for="field" styleClass="error"/>
+        </div>
+    </cc:implementation>
+</ui:composition>

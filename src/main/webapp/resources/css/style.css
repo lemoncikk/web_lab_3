@@ -1,0 +1,101 @@
+body {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    font-family: sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #2b2b2b;
+    min-height: 100%;
+}
+
+header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    background: lightseagreen;
+    max-height: 5rem;
+    padding-left: 0.5rem;
+    align-content: center;
+}
+
+.input-part,
+.canvas-part,
+.table-part {
+    padding: 0.5rem;
+    display: block;
+}
+
+.input-part {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    padding: 0.5em;
+}
+
+.table-part {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    padding: 0.5em;
+    max-height: 20rem;
+    overflow: scroll;
+}
+
+form {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 1.5rem;
+}
+
+.field {
+    display: contents;
+}
+
+.field .radios {
+    display: block;
+}
+
+
+.canvas-part {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-column: 2;
+    grid-row: 2 / 4;
+    gap: 0.5rem;
+}
+.canvas-part button {
+    min-width: 5rem;
+    min-height: 3rem;
+    padding: 0.5em 1em;
+    width: auto;
+    height: auto;
+}
+
+canvas {
+    border-style: solid;
+    border-width: thick;
+    border-color: #2b2b2b;
+}
+
+table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+}
+thead th {
+    width: 20%;
+}
+td,
+th {
+    border-style: solid;
+    padding: 10px;
+}
+
+button:hover {
+    background: lightseagreen;
+    border-style: none;
+}
+
+input:user-invalid {
+    background: crimson;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:app="jakarta.faces.composite/components">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>Лабораторная работа №3</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <header>
+        <p>Ведмедюк Антон, группа P3212, вариант 87777</p>
+    </header>
+
+    <div class="main-container">
+        <!-- ЛЕВАЯ ЧАСТЬ: Форма -->
+        <div class="form-part">
+            <h:form id="form">
+                <div class="field">
+                    <h:outputLabel for="x" value="Выберите X:"/>
+                    <h:selectOneMenu id="x" value="#{pointBean.x}" required="true" requiredMessage="Выберите X">
+                        <f:selectItem itemValue="-5" itemLabel="-5"/>
+                        <f:selectItem itemValue="-4" itemLabel="-4"/>
+                        <f:selectItem itemValue="-3" itemLabel="-3"/>
+                        <f:selectItem itemValue="-2" itemLabel="-2"/>
+                        <f:selectItem itemValue="-1" itemLabel="-1"/>
+                        <f:selectItem itemValue="0" itemLabel="0"/>
+                        <f:selectItem itemValue="1" itemLabel="1"/>
+                        <f:selectItem itemValue="2" itemLabel="2"/>
+                        <f:selectItem itemValue="3" itemLabel="3"/>
+                    </h:selectOneMenu>
+                    <h:message for="x" styleClass="error"/>
+                </div>
+
+                <app:yInput id="y" value="#{pointBean.y}"/>
+
+                <div class="field">
+                    <h:outputLabel for="r" value="Выберите R:"/>
+                    <h:selectOneRadio id="r" value="#{pointBean.r}" layout="lineDirection">
+                        <f:selectItem itemValue="1" itemLabel="1"/>
+                        <f:selectItem itemValue="2" itemLabel="2"/>
+                        <f:selectItem itemValue="3" itemLabel="3"/>
+                        <f:selectItem itemValue="4" itemLabel="4"/>
+                        <f:selectItem itemValue="5" itemLabel="5"/>
+                    </h:selectOneRadio>
+                    <h:message for="r" styleClass="error"/>
+                </div>
+
+                <div class="field">
+                    <h:commandButton value="Отобразить данные" action="#{pointBean.check}">
+                        <f:ajax execute="@form" render="messages results"/>
+                    </h:commandButton>
+                    <h:commandButton value="Очистить" action="#{pointBean.clear}" immediate="true">
+                        <f:ajax render="messages results"/>
+                    </h:commandButton>
+                </div>
+
+            </h:form>
+        </div>
+
+    </div>
+
+    <h:messages id="messages" globalOnly="true" styleClass="error"/>
+
+    <div class="table-part">
+        <h:panelGroup id="results" layout="block">
+            <h:dataTable value="#{pointBean.history}" var="row" styleClass="tb" border="1">
+                <h:column><f:facet name="header">X</f:facet><h:outputText value="#{row.x}"/></h:column>
+                <h:column><f:facet name="header">Y</f:facet><h:outputText value="#{row.y}"/></h:column>
+                <h:column><f:facet name="header">R</f:facet><h:outputText value="#{row.r}"/></h:column>
+                <h:column><f:facet name="header">Время</f:facet><h:outputText value="#{row.timeFormatted}"/></h:column>
+                <h:column><f:facet name="header">Статус</f:facet><h:outputText value="#{row.hit ? 'Попал' : 'Мимо'}"/></h:column>
+            </h:dataTable>
+        </h:panelGroup>
+    </div>
+</h:body>
+</html>
