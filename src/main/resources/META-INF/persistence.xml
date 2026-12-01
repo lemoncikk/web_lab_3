@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.0">
+    <persistence-unit name="lab3PU" transaction-type="JTA">
+        <jta-data-source>java:jboss/datasources/Lab3DS</jta-data-source>
+        <class>model.User</class>
+        <class>model.AreaVersion</class>
+        <class>model.PointResult</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

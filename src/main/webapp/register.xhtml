@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>Регистрация</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <header>
+        <p>Ведмедюк Антон, группа P3212, вариант 87777</p>
+    </header>
+
+    <h:form id="registerForm">
+        <h:messages globalOnly="true" styleClass="error"/>
+
+        <div class="field">
+            <h:outputLabel for="username" value="Логин:"/>
+            <h:inputText id="username" value="#{registerBean.username}"
+                         required="true" requiredMessage="Введите логин"/>
+            <h:message for="username" styleClass="error"/>
+        </div>
+
+        <div class="field">
+            <h:outputLabel for="password" value="Пароль:"/>
+            <h:inputSecret id="password" value="#{registerBean.password}"
+                           required="true" requiredMessage="Введите пароль"/>
+            <h:message for="password" styleClass="error"/>
+        </div>
+
+        <div class="field">
+            <h:outputLabel for="confirm" value="Повторите пароль:"/>
+            <h:inputSecret id="confirm" value="#{registerBean.confirm}"
+                           required="true" requiredMessage="Повторите пароль"/>
+            <h:message for="confirm" styleClass="error"/>
+        </div>
+
+        <div class="field">
+            <h:commandButton value="Зарегистрироваться" action="#{registerBean.register}"/>
+            <h:link value="Уже есть аккаунт" outcome="login"/>
+        </div>
+    </h:form>
+</h:body>
+</html>

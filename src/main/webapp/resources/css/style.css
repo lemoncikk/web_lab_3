@@ -99,3 +99,4 @@ button:hover {
 input:user-invalid {
     background: crimson;
 }
+.success { color: green; }

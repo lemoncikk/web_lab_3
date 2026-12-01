@@ -28,4 +28,9 @@
         <param-value>server</param-value>
     </context-param>
 
+    <servlet>
+        <servlet-name>AreaCheckServlet</servlet-name>
+        <servlet-class>web.AreaCheckServlet</servlet-class>
+    </servlet>
+
 </web-app>

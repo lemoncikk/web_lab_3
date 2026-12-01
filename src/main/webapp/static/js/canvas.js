@@ -1,24 +1,25 @@
 export class Plane {
-    #canvas
-    #ctx
-    #offscreenCanvas
-    #offscreenCtx
-    #dots = []
+    #canvas;
+    #ctx;
+    #offscreenCanvas;
+    #offscreenCtx;
+    #dots = [];
+    #currentR = 1;
 
-    #canvasWidth
-    #canvasHeight
-    #centerX
-    #centerY
-    #scaleX
-    #scaleY
-    #padding
-    #colors
-    #tickCount
-    #maxValue
-    #labelFont
-    #tickLengthX
-    #tickLengthY
-    #dotRadius
+    #canvasWidth;
+    #canvasHeight;
+    #centerX;
+    #centerY;
+    #scaleX;
+    #scaleY;
+    #padding;
+    #colors;
+    #tickCount;
+    #maxValue;
+    #labelFont;
+    #tickLengthX;
+    #tickLengthY;
+    #dotRadius;
 
     constructor(canvas, options = {}) {
         this.#canvas = canvas;
@@ -44,10 +45,9 @@ export class Plane {
             funcPlace: "rgba(51,152,253,0.7)",
             wrongDot: "#ff0000",
             successDot: "#13d616",
-            ...options.colors,
         };
         this.#tickCount = options.tickCount ?? 11;
-        this.#maxValue = options.maxValue ?? 5; // От -5 до 5
+        this.#maxValue = options.maxValue ?? 5;
         this.#labelFont = options.labelFont ?? "14px Arial";
         this.#tickLengthX = options.tickLengthX ?? 12;
         this.#tickLengthY = options.tickLengthY ?? 12;
@@ -123,47 +123,46 @@ export class Plane {
         const scaleY = this.#scaleY;
         const x = this.#centerX;
         const y = this.#centerY;
+
         ctx.fillStyle = this.#colors.funcPlace;
 
+        // 1) Треугольник: (-R, 0), (0, 0), (0, R)
         ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.arc(x, y, r * scaleX, Math.PI, Math.PI * 1.5, false);
+        ctx.moveTo(x - r * scaleX, y);       // (-R, 0)
+        ctx.lineTo(x, y);                    // (0, 0)
+        ctx.lineTo(x, y - r * scaleY);       // (0, R)
         ctx.closePath();
         ctx.fill();
 
+        // 2) Четверть круга (радиус R/2): (0, 0) до (R/2, 0), (0, R/2)
         ctx.beginPath();
-        ctx.moveTo(x - r * scaleX, y);
-        ctx.lineTo(x - (r / 2) * scaleX, y);
-        ctx.lineTo(x - (r / 2) * scaleX, y - (r / 2) * scaleY);
-        ctx.closePath();
+        ctx.moveTo(x, y);                    // (0,0)
+        // Math.PI * 1.5 это верх, Math.PI * 2 это право
+        ctx.arc(x, y, (r / 2) * scaleX, Math.PI * 1.5, Math.PI * 2, false);
+        ctx.lineTo(x, y);                    // закрываем обратно в (0,0)
         ctx.fill();
 
+        // 3) Квадрат: (0, 0), (R, 0), (R, -R), (0, -R)
         ctx.beginPath();
-        ctx.moveTo(x, y + (r / 2) * scaleY);
-        ctx.lineTo(x + (r / 2) * scaleX, y + (r / 2) * scaleY);
-        ctx.lineTo(x + (r / 2) * scaleX, y + r * scaleY);
-        ctx.lineTo(x, y + r * scaleY);
+        ctx.moveTo(x, y);                    // (0, 0)
+        ctx.lineTo(x + r * scaleX, y);       // (R, 0)
+        ctx.lineTo(x + r * scaleX, y + r * scaleY); // (R, -R)
+        ctx.lineTo(x, y + r * scaleY);       // (0, -R)
         ctx.closePath();
         ctx.fill();
     }
 
     #drawDot(dot, ctx) {
         ctx.beginPath();
-        const scaleX = this.#scaleX;
-        const scaleY = this.#scaleY;
-        ctx.arc(this.#centerX + dot.x * scaleX,
-            this.#centerY - dot.y * scaleY,
+        ctx.arc(this.#centerX + dot.x * this.#scaleX, this.#centerY - dot.y * this.#scaleY,
             this.#dotRadius, 0, Math.PI * 2, false);
         ctx.fillStyle = dot.hit ? this.#colors.successDot : this.#colors.wrongDot;
         ctx.fill();
         ctx.closePath();
     }
 
-    #drawDots(ctx) {
-        this.#dots.forEach((dot) => this.#drawDot(dot, ctx));
-    }
-
     fullRender(r) {
+        this.#currentR = r;
         this.#clearPlane(this.#offscreenCtx);
         this.#drawAxes(this.#offscreenCtx);
         this.#drawTicks(this.#offscreenCtx);
@@ -173,7 +172,7 @@ export class Plane {
     render(r) {
         this.#ctx.drawImage(this.#offscreenCanvas, 0, 0);
         this.#drawFunc(this.#ctx, r);
-        this.#drawDots(this.#ctx);
+        this.#dots.forEach(dot => this.#drawDot(dot, this.#ctx));
     }
 
     setDots(dots) {
@@ -181,7 +180,8 @@ export class Plane {
         this.render(this.#currentR);
     }
 
-    _currentR = 1;
-    setR(r) { this._currentR = r; }
-    get currentR() { return this._currentR; }
+    addDot(dot) {
+        this.#dots.push(dot);
+        this.render(this.#currentR);
+    }
 }

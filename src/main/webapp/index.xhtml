@@ -8,10 +8,15 @@
     <meta charset="UTF-8"/>
     <title>Лабораторная работа №3</title>
     <h:outputStylesheet library="css" name="style.css"/>
+    <meta name="csrf-token" content="#{sessionScope.authUser.csrfToken}"/>
 </h:head>
 <h:body>
     <header>
         <p>Ведмедюк Антон, группа P3212, вариант 87777</p>
+        <h:form id="authForm" rendered="#{not empty sessionScope.authUser}">
+            <h:outputText value="#{sessionScope.authUser.username}"/>
+            <h:commandButton value="Выйти" action="#{loginBean.logout}"/>
+        </h:form>
     </header>
 
     <div class="main-container">
@@ -20,7 +25,7 @@
             <h:form id="form">
                 <div class="field">
                     <h:outputLabel for="x" value="Выберите X:"/>
-                    <h:selectOneMenu id="x" value="#{pointBean.x}" required="true" requiredMessage="Выберите X">
+                    <h:selectOneMenu id="x" value="#{pointBean.request.x}" required="true" requiredMessage="Выберите X">
                         <f:selectItem itemValue="-5" itemLabel="-5"/>
                         <f:selectItem itemValue="-4" itemLabel="-4"/>
                         <f:selectItem itemValue="-3" itemLabel="-3"/>
@@ -34,11 +39,11 @@
                     <h:message for="x" styleClass="error"/>
                 </div>
 
-                <app:yInput id="y" value="#{pointBean.y}"/>
+                <app:yInput id="y" value="#{pointBean.request.y}"/>
 
                 <div class="field">
                     <h:outputLabel for="r" value="Выберите R:"/>
-                    <h:selectOneRadio id="r" value="#{pointBean.r}" layout="lineDirection">
+                    <h:selectOneRadio id="r" value="#{pointBean.request.r}" layout="lineDirection">
                         <f:selectItem itemValue="1" itemLabel="1"/>
                         <f:selectItem itemValue="2" itemLabel="2"/>
                         <f:selectItem itemValue="3" itemLabel="3"/>
@@ -49,8 +54,8 @@
                 </div>
 
                 <div class="field">
-                    <h:commandButton value="Отобразить данные" action="#{pointBean.check}">
-                        <f:ajax execute="@form" render="messages results"/>
+                    <h:commandButton value="Отобразить данные" action="#{pointBean.check}" onclick="return window.validateForm();">
+                        <f:ajax execute="@form" render=":messages :results"/>
                     </h:commandButton>
                     <h:commandButton value="Очистить" action="#{pointBean.clear}" immediate="true">
                         <f:ajax render="messages results"/>
@@ -63,9 +68,15 @@
     </div>
 
     <h:messages id="messages" globalOnly="true" styleClass="error"/>
-
+    <div class="canvas-part">
+        <canvas id="plane" width="400" height="400" style="border:1px solid #ccc; cursor: crosshair;"></canvas>
+    </div>
     <div class="table-part">
         <h:panelGroup id="results" layout="block">
+            <script>
+                window.SERVER_HISTORY = #{pointBean.historyJson};
+                if (window.refreshDots) window.refreshDots();
+            </script>
             <h:dataTable value="#{pointBean.history}" var="row" styleClass="tb" border="1">
                 <h:column><f:facet name="header">X</f:facet><h:outputText value="#{row.x}"/></h:column>
                 <h:column><f:facet name="header">Y</f:facet><h:outputText value="#{row.y}"/></h:column>
@@ -75,5 +86,7 @@
             </h:dataTable>
         </h:panelGroup>
     </div>
+
+    <script type="module" src="#{request.contextPath}/static/js/script.js"></script>
 </h:body>
 </html>
