@@ -126,28 +126,24 @@ export class Plane {
 
         ctx.fillStyle = this.#colors.funcPlace;
 
-        // 1) Треугольник: (-R, 0), (0, 0), (0, R)
         ctx.beginPath();
-        ctx.moveTo(x - r * scaleX, y);       // (-R, 0)
-        ctx.lineTo(x, y);                    // (0, 0)
-        ctx.lineTo(x, y - r * scaleY);       // (0, R)
+        ctx.moveTo(x - r * scaleX, y);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x, y - r * scaleY);
         ctx.closePath();
         ctx.fill();
 
-        // 2) Четверть круга (радиус R/2): (0, 0) до (R/2, 0), (0, R/2)
         ctx.beginPath();
-        ctx.moveTo(x, y);                    // (0,0)
-        // Math.PI * 1.5 это верх, Math.PI * 2 это право
+        ctx.moveTo(x, y);
         ctx.arc(x, y, (r / 2) * scaleX, Math.PI * 1.5, Math.PI * 2, false);
-        ctx.lineTo(x, y);                    // закрываем обратно в (0,0)
+        ctx.lineTo(x, y);
         ctx.fill();
 
-        // 3) Квадрат: (0, 0), (R, 0), (R, -R), (0, -R)
         ctx.beginPath();
-        ctx.moveTo(x, y);                    // (0, 0)
-        ctx.lineTo(x + r * scaleX, y);       // (R, 0)
-        ctx.lineTo(x + r * scaleX, y + r * scaleY); // (R, -R)
-        ctx.lineTo(x, y + r * scaleY);       // (0, -R)
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + r * scaleX, y);
+        ctx.lineTo(x + r * scaleX, y + r * scaleY);
+        ctx.lineTo(x, y + r * scaleY);
         ctx.closePath();
         ctx.fill();
     }

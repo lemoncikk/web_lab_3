@@ -69,6 +69,10 @@
     <h:messages id="messages" globalOnly="true" styleClass="error"/>
     <div class="canvas-part">
         <canvas id="plane" width="400" height="400" style="border:1px solid #ccc; cursor: crosshair;"></canvas>
+        <h:form id="canvasForm">
+            <h:commandScript name="sendPoint" action="#{pointBean.checkFromCanvas}"
+                             render=":messages :results"/>
+        </h:form>
     </div>
     <div class="table-part">
         <h:panelGroup id="results" layout="block">
