@@ -37,7 +37,6 @@ public class PointBean implements Serializable {
 
     @SuppressWarnings("unchecked")
     public List<PointResult> getHistory() {
-        // кэш на время одного запроса, чтобы не ходить в БД при каждом обращении из EL
         Map<Object, Object> attrs = FacesContext.getCurrentInstance().getAttributes();
         List<PointResult> list = (List<PointResult>) attrs.get(HISTORY_ATTR);
         if (list == null) {

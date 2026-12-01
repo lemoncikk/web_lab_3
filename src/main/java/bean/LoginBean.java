@@ -40,7 +40,7 @@ public class LoginBean {
         ExternalContext external = context.getExternalContext();
         HttpServletRequest request = (HttpServletRequest) external.getRequest();
         request.getSession(true);
-        request.changeSessionId();   // защита от session fixation
+        request.changeSessionId();
         User u = user.get();
         external.getSessionMap().put(AuthUser.SESSION_KEY,
                 new AuthUser(u.getId(), u.getUsername(), u.getRole()));

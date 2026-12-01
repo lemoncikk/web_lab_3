@@ -52,7 +52,6 @@ public class RegisterBean {
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Такой логин уже занят", null));
             return null;
         } catch (TransactionalException e) {
-            // например, гонка двух регистраций с одним логином: сработал уникальный индекс БД
             context.addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR,
                             "Не удалось зарегистрироваться, попробуйте ещё раз", null));

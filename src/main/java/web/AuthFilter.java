@@ -27,7 +27,6 @@ public class AuthFilter implements Filter {
 
         String path = req.getServletPath() + (req.getPathInfo() == null ? "" : req.getPathInfo());
 
-        // ресурсы Faces (css, faces.js) и наши скрипты доступны без входа
         if (path.startsWith("/jakarta.faces.resource/") || path.startsWith("/static/")) {
             chain.doFilter(request, response);
             return;
