@@ -6,9 +6,7 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
-import model.AreaVersion;
-import model.PointRequest;
-import model.PointResult;
+import model.*;
 import repository.AreaVersionRepository;
 import repository.PointResultRepository;
 
@@ -26,6 +24,9 @@ public class PointService {
 
     @Inject
     private Validator validator;
+
+    @Inject
+    private AreaVersionRepository areaVersionRepository;
 
     @Transactional
     public PointResult check(Long userId, PointRequest request) {
@@ -51,5 +52,42 @@ public class PointService {
     @Transactional
     public void clear(Long userId) {
         points.deleteByUser(userId);
+    }
+
+    @Transactional
+    public PageResult getPage(Long userId, PageRequest pq) {
+        validatePageRequest(pq);
+        Long count = points.countByUser(userId);
+
+        setPageIndex(count, pq);
+        return new PageResult(points.findPage(userId, pq), pq.getIndex(), count, pq.getPageSize());
+    }
+
+    @Transactional
+    public PageResult getPageFiltered(Long userId, PageRequest pq, PointFilter pf) {
+        validatePageRequest(pq);
+        Long count = points.countByUserAndFilter(userId, pf);
+
+        setPageIndex(count, pq);
+        return new PageResult(points.findPageByFilter(userId, pq, pf), pq.getIndex(), count, pq.getPageSize());
+
+    }
+    private void setPageIndex(Long count, PageRequest pq) {
+        if ((long) pq.getIndex() * pq.getPageSize() >= count) {
+            int index = Math.toIntExact(count / pq.getPageSize());
+            index = (count % pq.getPageSize()) == 0 ? index - 1 : index;
+            pq.setIndex(index);
+        }
+
+        if (count == 0) {
+            pq.setIndex(0);
+        }
+    }
+
+    private void validatePageRequest(PageRequest pq) throws ConstraintViolationException {
+        Set<ConstraintViolation<PageRequest>> violations = validator.validate(pq);
+        if (!violations.isEmpty()) {
+            throw new ConstraintViolationException(violations);
+        }
     }
 }

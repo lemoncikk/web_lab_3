@@ -5,6 +5,8 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import model.AreaVersion;
 
+import java.util.List;
+
 @ApplicationScoped
 public class AreaVersionRepository {
 
@@ -15,5 +17,9 @@ public class AreaVersionRepository {
         return em.createQuery("select v from AreaVersion v order by v.id desc", AreaVersion.class)
                 .setMaxResults(1)
                 .getSingleResult();
+    }
+    public List<AreaVersion> findAll() {
+        return em.createQuery("select v from AreaVersion v order by v.id desc", AreaVersion.class)
+                .getResultList();
     }
 }

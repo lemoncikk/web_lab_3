@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:cc="jakarta.faces.composite">
+
+    <cc:interface>
+        <cc:attribute name="value" required="true"/>
+        <cc:attribute name="label" default="Введите Дату:"/>
+        <cc:editableValueHolder name="field" targets="field"/>
+    </cc:interface>
+
+    <cc:implementation>
+        <div class="field">
+            <h:outputLabel for="field" value="#{cc.attrs.label}"/>
+            <h:inputText id="field" value="#{cc.attrs.value}"
+                         required="false" converterMessage="Неверный формат">
+                <f:passThroughAttribute name="type" value="datetime-local"/>
+                <f:convertDateTime pattern="yyyy-MM-dd'T'HH:mm" type="localDateTime"/>
+            </h:inputText>
+            <h:message for="field" styleClass="error"/>
+        </div>
+    </cc:implementation>
+</ui:composition>

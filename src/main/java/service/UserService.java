@@ -1,9 +1,11 @@
 package service;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.faces.context.FacesContext;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import model.AuthUser;
 import model.Role;
 import model.User;
 
@@ -62,5 +64,10 @@ public class UserService {
         public UserAlreadyExistsException(String username) {
             super("Пользователь уже существует: " + username);
         }
+    }
+
+    public AuthUser currentUser() {
+        return (AuthUser) FacesContext.getCurrentInstance().getExternalContext()
+                .getSessionMap().get(AuthUser.SESSION_KEY);
     }
 }

@@ -10,7 +10,7 @@
     <h:outputStylesheet library="css" name="style.css"/>
     <meta name="csrf-token" content="#{sessionScope.authUser.csrfToken}"/>
 </h:head>
-<h:body>
+<h:body class="app-page">
     <header>
         <p>Ведмедюк Антон, группа P3212, вариант 87777</p>
         <h:form id="authForm" rendered="#{not empty sessionScope.authUser}">
@@ -71,23 +71,109 @@
         <canvas id="plane" width="400" height="400" style="border:1px solid #ccc; cursor: crosshair;"></canvas>
         <h:form id="canvasForm">
             <h:commandScript name="sendPoint" action="#{pointBean.checkFromCanvas}"
-                             render=":messages :results"/>
+                             render=":messages :results :pageForm"/>
         </h:form>
     </div>
     <div class="table-part">
+        <h:form id="filterForm">
+            <h:outputLabel for="areaVersionSelection" value="Версия:"/>
+            <h:selectOneMenu id="areaVersionSelection" value="#{historyBean.filter.areaVersionId}">
+                <f:selectItem itemLabel="Всё" noSelectionOption="true"/>
+                <f:selectItems value="#{historyBean.versions}" var="row">
+                    <f:selectItem value="#{row.id}" itemLabel="#{row.id}"/>
+                </f:selectItems>
+            </h:selectOneMenu>
+            <h:outputLabel for="pointResultSelection" value="Результат:"/>
+            <h:selectOneMenu id="pointResultSelection" value="#{historyBean.filter.pointHitFilter}">
+                <f:selectItem itemValue="ALL" itemLabel="Все"           />
+                <f:selectItem itemValue="HIT" itemLabel="Попал"         />
+                <f:selectItem itemValue="UNHIT" itemLabel="Мимо"        />
+            </h:selectOneMenu>
+            <h:outputLabel />
+            <app:dateInput value="#{historyBean.filter.from}" label="С:"/>
+            <app:dateInput value="#{historyBean.filter.until}" label="До:"/>
+            <h:commandButton value="Применить фильтры" action="#{historyBean.applyFilter}">
+                <f:ajax execute="@form" render=":messages :results :pageForm :filterForm"/>
+            </h:commandButton>
+            <h:commandButton value="Сбросить фильтры" action="#{historyBean.clearFilter}">
+                <f:ajax execute="@form" render=":messages :results :pageForm :filterForm"/>
+            </h:commandButton>
+        </h:form>
         <h:panelGroup id="results" layout="block">
             <script>
-                window.SERVER_HISTORY = #{pointBean.historyJson};
+                window.SERVER_HISTORY = #{historyBean.historyJson};
                 if (window.refreshDots) window.refreshDots();
             </script>
-            <h:dataTable value="#{pointBean.history}" var="row" styleClass="tb" border="1">
-                <h:column><f:facet name="header">X</f:facet><h:outputText value="#{row.x}"/></h:column>
-                <h:column><f:facet name="header">Y</f:facet><h:outputText value="#{row.y}"/></h:column>
-                <h:column><f:facet name="header">R</f:facet><h:outputText value="#{row.r}"/></h:column>
-                <h:column><f:facet name="header">Время</f:facet><h:outputText value="#{row.timeFormatted}"/></h:column>
-                <h:column><f:facet name="header">Статус</f:facet><h:outputText value="#{row.hit ? 'Попал' : 'Мимо'}"/></h:column>
-            </h:dataTable>
+            <h:form id="resultsForm">
+                <h:dataTable value="#{historyBean.page.pointResults}" var="row" styleClass="tb" border="1">
+                    <h:column>
+                        <f:facet name="header">
+                            <h:commandLink value="X" action="#{historyBean.sortBy('x')}">
+                                <f:ajax render=":results :pageForm :messages"/>
+                            </h:commandLink>
+                            <h:outputText value=" ▲" rendered="#{historyBean.isSortAsc('x')}"/>
+                            <h:outputText value=" ▼" rendered="#{historyBean.isSortDesc('x')}"/>
+                        </f:facet>
+                        <h:outputText value="#{row.x}"/>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:commandLink value="Y" action="#{historyBean.sortBy('y')}">
+                                <f:ajax render=":results :pageForm :messages"/>
+                            </h:commandLink>
+                            <h:outputText value=" ▲" rendered="#{historyBean.isSortAsc('y')}"/>
+                            <h:outputText value=" ▼" rendered="#{historyBean.isSortDesc('y')}"/>
+                        </f:facet>
+                        <h:outputText value="#{row.y}"/>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:commandLink value="R" action="#{historyBean.sortBy('r')}">
+                                <f:ajax render=":results :pageForm :messages"/>
+                            </h:commandLink>
+                            <h:outputText value=" ▲" rendered="#{historyBean.isSortAsc('r')}"/>
+                            <h:outputText value=" ▼" rendered="#{historyBean.isSortDesc('r')}"/>
+                        </f:facet>
+                        <h:outputText value="#{row.r}"/>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:commandLink value="Время" action="#{historyBean.sortBy('time')}">
+                                <f:ajax render=":results :pageForm :messages"/>
+                            </h:commandLink>
+                            <h:outputText value=" ▲" rendered="#{historyBean.isSortAsc('time')}"/>
+                            <h:outputText value=" ▼" rendered="#{historyBean.isSortDesc('time')}"/>
+                        </f:facet>
+                        <h:outputText value="#{row.timeFormatted}"/>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            <h:commandLink value="Статус" action="#{historyBean.sortBy('hit')}">
+                                <f:ajax render=":results :pageForm :messages"/>
+                            </h:commandLink>
+                            <h:outputText value=" ▲" rendered="#{historyBean.isSortAsc('hit')}"/>
+                            <h:outputText value=" ▼" rendered="#{historyBean.isSortDesc('hit')}"/>
+                        </f:facet>
+                        <h:outputText value="#{row.hit ? 'Попал' : 'Мимо'}"/>
+                    </h:column>
+                </h:dataTable>
+            </h:form>
         </h:panelGroup>
+
+        <h:form id="pageForm">
+            <h:commandButton value="&lt;" action="#{historyBean.prevPage()}" disabled="#{historyBean.page.index lt 1}">
+                <f:ajax render="@form :messages :results"></f:ajax>
+            </h:commandButton>
+            <h:outputText value="Страница: #{historyBean.page.index + 1}"/>
+            <br/>
+            <h:outputText value="На странице: #{historyBean.page.offset + 1} - #{historyBean.page.offset + historyBean.page.size}" />
+            <br/>
+            <h:outputText value="Всего точек: #{historyBean.page.resultCount}" />
+            <h:commandButton value="&gt;" action="#{historyBean.nextPage()}" disabled="#{!historyBean.page.hasNext()}">
+                <f:ajax render="@form :messages :results"></f:ajax>
+            </h:commandButton>
+            <h:inputText
+        </h:form>
     </div>
 
     <script type="module" src="#{request.contextPath}/static/js/script.js"></script>
