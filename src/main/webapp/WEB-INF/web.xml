@@ -33,4 +33,9 @@
         <servlet-class>web.AreaCheckServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>HistoryExportServlet</servlet-name>
+        <servlet-class>web.HistoryExportServlet</servlet-class>
+    </servlet>
+
 </web-app>

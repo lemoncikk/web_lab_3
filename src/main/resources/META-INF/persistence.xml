@@ -6,6 +6,7 @@
         <class>model.User</class>
         <class>model.AreaVersion</class>
         <class>model.PointResult</class>
+        <class>model.AreaDraft</class>
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
         <properties>
             <property name="hibernate.show_sql" value="true"/>

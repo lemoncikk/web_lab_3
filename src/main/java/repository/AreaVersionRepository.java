@@ -18,8 +18,25 @@ public class AreaVersionRepository {
                 .setMaxResults(1)
                 .getSingleResult();
     }
+
     public List<AreaVersion> findAll() {
         return em.createQuery("select v from AreaVersion v order by v.id desc", AreaVersion.class)
                 .getResultList();
+    }
+
+    public void add(AreaVersion v) {
+        if (v != null) {
+            em.persist(v);
+        }
+    }
+
+    public List<AreaVersion> findAllWithAuthor() {
+        return em.createQuery(
+                "select v from AreaVersion v left join fetch v.publishedBy order by v.id desc",
+                AreaVersion.class).getResultList();
+    }
+
+    public AreaVersion find(Long id) {
+        return em.find(AreaVersion.class, id);
     }
 }

@@ -19,4 +19,18 @@ public final class HitChecker {
 
         return false;
     }
+
+    public static boolean isHit(double x, double y, double r,
+                                double offsetX, double offsetY, double rotationDeg) {
+        double dx = x - offsetX;
+        double dy = y - offsetY;
+        double a = Math.toRadians(-rotationDeg);
+        double cos = Math.cos(a);
+        double sin = Math.sin(a);
+        double lx = dx * cos - dy * sin;
+        double ly = dx * sin + dy * cos;
+        lx = Math.round(lx * 1e9) / 1e9;
+        ly = Math.round(ly * 1e9) / 1e9;
+        return isHit(lx, ly, r);
+    }
 }

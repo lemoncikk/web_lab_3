@@ -17,6 +17,8 @@
             <h:outputText value="#{sessionScope.authUser.username}"/>
             <h:commandButton value="Выйти" action="#{loginBean.logout}"/>
         </h:form>
+        <h:outputLink value="#{request.contextPath}/admin.xhtml"
+                      rendered="#{sessionScope.authUser.admin}">Администрирование</h:outputLink>
     </header>
 
     <div class="main-container">
@@ -73,15 +75,15 @@
             <h:commandScript name="sendPoint" action="#{pointBean.checkFromCanvas}"
                              render=":messages :results :pageForm"/>
         </h:form>
+        <div id="areaLabel"></div>
     </div>
     <div class="table-part">
         <h:form id="filterForm">
             <h:outputLabel for="areaVersionSelection" value="Версия:"/>
             <h:selectOneMenu id="areaVersionSelection" value="#{historyBean.filter.areaVersionId}">
                 <f:selectItem itemLabel="Всё" noSelectionOption="true"/>
-                <f:selectItems value="#{historyBean.versions}" var="row">
-                    <f:selectItem value="#{row.id}" itemLabel="#{row.id}"/>
-                </f:selectItems>
+                <f:selectItems value="#{historyBean.versions}" var="row"
+                               itemValue="#{row.id}" itemLabel="Версия #{row.id}"/>
             </h:selectOneMenu>
             <h:outputLabel for="pointResultSelection" value="Результат:"/>
             <h:selectOneMenu id="pointResultSelection" value="#{historyBean.filter.pointHitFilter}">
@@ -102,6 +104,7 @@
         <h:panelGroup id="results" layout="block">
             <script>
                 window.SERVER_HISTORY = #{historyBean.historyJson};
+                window.AREA = #{historyBean.areaJson};
                 if (window.refreshDots) window.refreshDots();
             </script>
             <h:form id="resultsForm">
@@ -173,6 +176,8 @@
                 <f:ajax render="@form :messages :results"></f:ajax>
             </h:commandButton>
         </h:form>
+
+        <h:outputLink value="#{request.contextPath}/api/export">Скачать CSV</h:outputLink>
     </div>
 
     <script type="module" src="#{request.contextPath}/static/js/script.js"></script>

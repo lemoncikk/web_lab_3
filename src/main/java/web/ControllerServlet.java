@@ -1,6 +1,5 @@
 package web;
 
-import jakarta.json.Json;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -11,6 +10,8 @@ import model.AuthUser;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.io.IOException;
+
+import static web.util.Helper.writeError;
 
 @WebServlet(name = "ControllerServlet", urlPatterns = "/api/*")
 public class ControllerServlet extends HttpServlet {
@@ -56,12 +57,5 @@ public class ControllerServlet extends HttpServlet {
                 user.getCsrfToken().getBytes(StandardCharsets.UTF_8));
     }
 
-    private static void writeError(HttpServletResponse resp, int status, String message) throws IOException {
-        resp.setStatus(status);
-        resp.setContentType("application/json;charset=UTF-8");
-        resp.getWriter().write(Json.createObjectBuilder()
-                .add("errors", Json.createArrayBuilder()
-                        .add(Json.createObjectBuilder().add("field", "auth").add("message", message)))
-                .build().toString());
-    }
+
 }

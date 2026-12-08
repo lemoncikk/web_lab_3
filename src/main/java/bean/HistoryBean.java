@@ -1,9 +1,11 @@
 package bean;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.json.Json;
 import model.*;
 import service.AreaService;
 import service.PointService;
@@ -36,6 +38,11 @@ public class HistoryBean implements Serializable {
     private AreaService area;
     private final PageRequest request = new PageRequest();
 
+    @PostConstruct
+    public void init() {
+        filter.setAreaVersionId(area.getShape(null).getId());
+    }
+
     @SuppressWarnings("unchecked")
     public List<PointResult> getHistory() {
         Map<Object, Object> attrs = FacesContext.getCurrentInstance().getAttributes();
@@ -48,7 +55,7 @@ public class HistoryBean implements Serializable {
     }
 
     public String getHistoryJson() {
-        List<PointResult> history = getHistory();
+        List<PointResult> history = getPage().getPointResults();
         StringBuilder sb = new StringBuilder("[");
         for (int i = 0; i < history.size(); i++) {
             PointResult p = history.get(i);
@@ -130,5 +137,15 @@ public class HistoryBean implements Serializable {
 
     public boolean isSortDesc(String field) {
         return request.getSortDir().equals(SortDir.DESC) && isSortedBy(field);
+    }
+
+    public String getAreaJson() {
+        VersionRow v = area.getShape(filter.getAreaVersionId());
+        return Json.createObjectBuilder()
+                .add("id", v.getId())
+                .add("offsetX", v.getOffsetX())
+                .add("offsetY", v.getOffsetY())
+                .add("rotationDeg", v.getRotationDeg())
+                .build().toString();
     }
 }

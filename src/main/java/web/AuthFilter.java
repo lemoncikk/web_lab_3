@@ -18,6 +18,7 @@ import java.util.Set;
 public class AuthFilter implements Filter {
 
     private static final Set<String> PUBLIC_PAGES = Set.of("/login.xhtml", "/register.xhtml");
+    private static final Set<String> ADMIN_PAGES = Set.of("/admin.xhtml");
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
@@ -35,11 +36,18 @@ public class AuthFilter implements Filter {
         HttpSession session = req.getSession(false);
         AuthUser user = session == null ? null : (AuthUser) session.getAttribute(AuthUser.SESSION_KEY);
         boolean publicPage = PUBLIC_PAGES.contains(path);
+        boolean adminPage = ADMIN_PAGES.contains(path);
 
         if (user != null && publicPage) {
             resp.sendRedirect(req.getContextPath() + "/index.xhtml");
             return;
         }
+
+        if (user != null && !user.isAdmin() && adminPage) {
+            forbid(req, resp, path);
+            return;
+        }
+
         if (user == null && !publicPage) {
             reject(req, resp, path);
             return;
@@ -64,5 +72,9 @@ public class AuthFilter implements Filter {
             return;
         }
         resp.sendRedirect(login);
+    }
+
+    private void forbid(HttpServletRequest req, HttpServletResponse resp, String path) throws IOException {
+        resp.sendError(HttpServletResponse.SC_FORBIDDEN);
     }
 }

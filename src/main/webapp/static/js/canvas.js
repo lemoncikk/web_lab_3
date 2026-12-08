@@ -20,6 +20,7 @@ export class Plane {
     #tickLengthX;
     #tickLengthY;
     #dotRadius;
+    #area = { offsetX: 0, offsetY: 0, rotationDeg: 0 };
 
     constructor(canvas, options = {}) {
         this.#canvas = canvas;
@@ -119,34 +120,40 @@ export class Plane {
     }
 
     #drawFunc(ctx, r) {
-        const scaleX = this.#scaleX;
-        const scaleY = this.#scaleY;
-        const x = this.#centerX;
-        const y = this.#centerY;
+        const sx = this.#scaleX;
+        const sy = this.#scaleY;
+        const { offsetX, offsetY, rotationDeg } = this.#area;
+
+        ctx.save();
+        ctx.translate(this.#centerX + offsetX * sx, this.#centerY - offsetY * sy);
+        ctx.rotate(-rotationDeg * Math.PI / 180);
 
         ctx.fillStyle = this.#colors.funcPlace;
 
         ctx.beginPath();
-        ctx.moveTo(x - r * scaleX, y);
-        ctx.lineTo(x, y);
-        ctx.lineTo(x, y - r * scaleY);
+        ctx.moveTo(-r * sx, 0);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(0, -r * sy);
         ctx.closePath();
         ctx.fill();
 
         ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.arc(x, y, (r / 2) * scaleX, Math.PI * 1.5, Math.PI * 2, false);
-        ctx.lineTo(x, y);
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, (r / 2) * sx, Math.PI * 1.5, Math.PI * 2, false);
+        ctx.lineTo(0, 0);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + r * scaleX, y);
-        ctx.lineTo(x + r * scaleX, y + r * scaleY);
-        ctx.lineTo(x, y + r * scaleY);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(r * sx, 0);
+        ctx.lineTo(r * sx, r * sy);
+        ctx.lineTo(0, r * sy);
         ctx.closePath();
         ctx.fill();
+
+        ctx.restore();
     }
+
 
     #drawDot(dot, ctx) {
         ctx.beginPath();
@@ -173,6 +180,11 @@ export class Plane {
 
     setDots(dots) {
         this.#dots = dots;
+        this.render(this.#currentR);
+    }
+
+    setArea(area) {
+        this.#area = area;
         this.render(this.#currentR);
     }
 

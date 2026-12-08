@@ -60,6 +60,10 @@ public class UserService {
         }
     }
 
+    public User getReference(Long userId) {
+        return em.getReference(User.class, userId);
+    }
+
     public static class UserAlreadyExistsException extends RuntimeException {
         public UserAlreadyExistsException(String username) {
             super("Пользователь уже существует: " + username);

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:a="jakarta.faces.passthrough">
+<h:head>
+    <title>Администрирование области</title>
+    <link rel="stylesheet" href="#{request.contextPath}/static/css/style.css"/>
+</h:head>
+<h:body>
+    <header>
+        <h2>Администрирование области</h2>
+        <span>Вы вошли как <h:outputText value="#{sessionScope.authUser.username}"/></span>
+        <h:outputLink value="#{request.contextPath}/index.xhtml">На главную</h:outputLink>
+    </header>
+
+    <h:messages id="messages" globalOnly="true" infoClass="success" errorClass="error"/>
+
+    <section id="draftInfo">
+        <h3>Текущий черновик</h3>
+        <h:panelGrid columns="2">
+            <h:outputText value="Смещение по X"/>
+            <h:outputText value="#{areaAdminBean.draft.offsetX}"/>
+
+            <h:outputText value="Смещение по Y"/>
+            <h:outputText value="#{areaAdminBean.draft.offsetY}"/>
+
+            <h:outputText value="Поворот, °"/>
+            <h:outputText value="#{areaAdminBean.draft.rotationDeg}"/>
+
+            <h:outputText value="Версия черновика"/>
+            <h:outputText value="#{areaAdminBean.draft.version}"/>
+
+            <h:outputText value="Изменил"/>
+            <h:outputText value="#{areaAdminBean.draft.updatedByName}"/>
+
+            <h:outputText value="Когда"/>
+            <h:outputText value="#{areaAdminBean.draft.updatedAtFormatted}"/>
+        </h:panelGrid>
+    </section>
+    <section id="draftEdit">
+        <h3>Редактирование</h3>
+        <h:form id="draftForm">
+            <h:panelGrid columns="3">
+                <h:outputLabel for="ox" value="Смещение по X"/>
+                <h:inputText id="ox" value="#{areaAdminBean.form.offsetX}"
+                             a:type="number" a:step="any" required="true"
+                             requiredMessage="Введите смещение по X"
+                             converterMessage="Нужно число"/>
+                <h:message for="ox" errorClass="error"/>
+
+                <h:outputLabel for="oy" value="Смещение по Y"/>
+                <h:inputText id="oy" value="#{areaAdminBean.form.offsetY}"
+                             a:type="number" a:step="any" required="true"
+                             requiredMessage="Введите смещение по Y"
+                             converterMessage="Нужно число"/>
+                <h:message for="oy" errorClass="error"/>
+
+                <h:outputLabel for="rot" value="Поворот, °"/>
+                <h:inputText id="rot" value="#{areaAdminBean.form.rotationDeg}"
+                             a:type="number" a:step="any" required="true"
+                             requiredMessage="Введите угол поворота"
+                             converterMessage="Нужно число"/>
+                <h:message for="rot" errorClass="error"/>
+            </h:panelGrid>
+
+            <h:commandButton value="Сохранить черновик" action="#{areaAdminBean.save}"/>
+        </h:form>
+
+        <h:panelGroup rendered="#{areaAdminBean.conflict}" layout="block" styleClass="error">
+            <h:outputText value="Версия в базе уже "/>
+            <h:outputText value="#{areaAdminBean.actualVersion}" rendered="#{areaAdminBean.actualVersion != null}"/>
+            <h:form>
+                <h:commandButton value="Загрузить актуальную" action="#{areaAdminBean.reload}"/>
+            </h:form>
+        </h:panelGroup>
+    </section>
+    <section id="publish">
+        <h3>Публикация</h3>
+        <p>Публикуется сохранённый черновик (версия
+            <h:outputText value="#{areaAdminBean.draft.version}"/>). Сначала сохраните правки.</p>
+        <h:form>
+            <h:commandButton value="Опубликовать" action="#{areaAdminBean.publish}"/>
+        </h:form>
+    </section>
+
+    <section id="versions">
+        <h3>Опубликованные версии</h3>
+        <h:dataTable value="#{areaAdminBean.versions}" var="v" styleClass="results">
+            <h:column><f:facet name="header">№</f:facet><h:outputText value="#{v.id}"/></h:column>
+            <h:column><f:facet name="header">Фигура</f:facet><h:outputText value="#{v.baseShape}"/></h:column>
+            <h:column><f:facet name="header">X</f:facet><h:outputText value="#{v.offsetX}"/></h:column>
+            <h:column><f:facet name="header">Y</f:facet><h:outputText value="#{v.offsetY}"/></h:column>
+            <h:column><f:facet name="header">Поворот</f:facet><h:outputText value="#{v.rotationDeg}"/></h:column>
+            <h:column><f:facet name="header">Кто</f:facet><h:outputText value="#{v.publishedByName}"/></h:column>
+            <h:column><f:facet name="header">Когда</f:facet><h:outputText value="#{v.publishedAtFormatted}"/></h:column>
+        </h:dataTable>
+    </section>
+</h:body>
+</html>

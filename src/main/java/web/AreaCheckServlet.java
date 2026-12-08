@@ -17,6 +17,8 @@ import service.PointService;
 import java.io.IOException;
 import java.math.BigDecimal;
 
+import static web.util.Helper.writeError;
+
 public class AreaCheckServlet extends HttpServlet {
 
     @Inject
@@ -66,12 +68,5 @@ public class AreaCheckServlet extends HttpServlet {
         return s == null || s.isBlank() ? null : new BigDecimal(s.trim());
     }
 
-    private static void writeError(HttpServletResponse resp, int status, String field, String message)
-            throws IOException {
-        resp.setStatus(status);
-        resp.getWriter().write(Json.createObjectBuilder()
-                .add("errors", Json.createArrayBuilder()
-                        .add(Json.createObjectBuilder().add("field", field).add("message", message)))
-                .build().toString());
-    }
+
 }

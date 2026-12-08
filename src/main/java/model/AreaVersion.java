@@ -42,6 +42,15 @@ public class AreaVersion implements Serializable {
 
     protected AreaVersion() { }
 
+    public AreaVersion(String baseShape, double offsetX, double offsetY, double rotationDeg, User publishedBy) {
+        this.baseShape = baseShape;
+        this.offsetX = offsetX;
+        this.offsetY = offsetY;
+        this.rotationDeg = rotationDeg;
+        this.publishedBy = publishedBy;
+        this.publishedAt = Instant.now();
+    }
+
     public Long getId() { return id; }
     public String getBaseShape() { return baseShape; }
     public double getOffsetX() { return offsetX; }

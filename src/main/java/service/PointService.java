@@ -40,7 +40,8 @@ public class PointService {
         double r = request.getR();
 
         AreaVersion version = versions.findLatest();
-        boolean hit = HitChecker.isHit(x, y, r);
+        boolean hit = HitChecker.isHit(x, y, r,
+                version.getOffsetX(), version.getOffsetY(), version.getRotationDeg());
         return points.add(userId, version, x, y, r, hit);
     }
 

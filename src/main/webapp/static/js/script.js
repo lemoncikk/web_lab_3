@@ -5,7 +5,7 @@ const Y_MIN = -3, Y_MAX = 3;
 const R_VALUES = [1, 2, 3, 4, 5];
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-
+const label = document.getElementById('areaLabel');
 document.addEventListener("DOMContentLoaded", () => {
     const canvas = document.getElementById("plane");
     if (!canvas) return;
@@ -36,7 +36,13 @@ document.addEventListener("DOMContentLoaded", () => {
     radios().forEach(radio => radio.addEventListener("change", updateCanvas));
     updateCanvas();
 
-    window.refreshDots = () => plane.setDots(window.SERVER_HISTORY || []);
+    window.refreshDots = () => {
+        plane.setDots(window.SERVER_HISTORY || []);
+        if (window.AREA) {
+            plane.setArea(window.AREA);
+            if (label) label.textContent = 'Фигура: версия №' + window.AREA.id;
+        }
+    };
     window.refreshDots();
 
     window.validateForm = () => {
