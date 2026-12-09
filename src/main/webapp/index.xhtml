@@ -9,6 +9,7 @@
     <title>Лабораторная работа №3</title>
     <h:outputStylesheet library="css" name="style.css"/>
     <meta name="csrf-token" content="#{sessionScope.authUser.csrfToken}"/>
+    <meta name="ctx" content="#{request.contextPath}"/>
 </h:head>
 <h:body class="app-page">
     <header>
@@ -77,6 +78,9 @@
         </h:form>
         <div id="areaLabel"></div>
     </div>
+    <h:form id="syncForm">
+        <h:commandScript name="reloadHistory" render=":results :pageForm"/>
+    </h:form>
     <div class="table-part">
         <h:form id="filterForm">
             <h:outputLabel for="areaVersionSelection" value="Версия:"/>
@@ -181,5 +185,6 @@
     </div>
 
     <script type="module" src="#{request.contextPath}/static/js/script.js"></script>
+    <script type="module" src="#{request.contextPath}/static/js/ws.js"></script>
 </h:body>
 </html>

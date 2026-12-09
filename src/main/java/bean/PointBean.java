@@ -26,6 +26,9 @@ public class PointBean implements Serializable {
     @Inject
     private PointService service;
 
+    @Inject
+    private HistoryBean history;
+
     private final PointRequest request = new PointRequest();
 
     public PointBean() {
@@ -36,8 +39,6 @@ public class PointBean implements Serializable {
 
     public PointRequest getRequest() { return request; }
 
-
-
     public void check() {
         service.check(user.currentUser().getId(), request);
         FacesContext.getCurrentInstance().addMessage(null,
@@ -45,7 +46,7 @@ public class PointBean implements Serializable {
     }
 
     public void clear() {
-        service.clear(user.currentUser().getId());
+        service.check(user.currentUser().getId(), request, history.getFilter().getAreaVersionId());
     }
 
     public void checkFromCanvas() {
@@ -63,7 +64,7 @@ public class PointBean implements Serializable {
         }
 
         try {
-            service.check(user.currentUser().getId(), p);
+            service.check(user.currentUser().getId(), p, history.getFilter().getAreaVersionId());
         } catch (ConstraintViolationException e) {
             addError(context, e.getConstraintViolations().stream()
                     .map(ConstraintViolation::getMessage)

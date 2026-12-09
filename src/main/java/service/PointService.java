@@ -1,6 +1,7 @@
 package service;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Event;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.validation.ConstraintViolation;
@@ -9,7 +10,9 @@ import jakarta.validation.Validator;
 import model.*;
 import repository.AreaVersionRepository;
 import repository.PointResultRepository;
+import repository.UserRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -28,8 +31,19 @@ public class PointService {
     @Inject
     private AreaVersionRepository areaVersionRepository;
 
+    @Inject
+    private UserService users;
+
+    @Inject
+    private Event<PointsChangedEvent> events;
+
     @Transactional
     public PointResult check(Long userId, PointRequest request) {
+        return check(userId, request, null);
+    }
+
+    @Transactional
+    public PointResult check(Long userId, PointRequest request, Long versionId) {
         Set<ConstraintViolation<PointRequest>> violations = validator.validate(request);
         if (!violations.isEmpty()) {
             throw new ConstraintViolationException(violations);
@@ -39,10 +53,15 @@ public class PointService {
         double y = request.getY().doubleValue();
         double r = request.getR();
 
-        AreaVersion version = versions.findLatest();
+        AreaVersion version = versionId == null ? versions.findLatest() : versions.find(versionId);
+        if (version == null) {
+            throw new IllegalArgumentException("Версия области не найдена");
+        }
         boolean hit = HitChecker.isHit(x, y, r,
                 version.getOffsetX(), version.getOffsetY(), version.getRotationDeg());
-        return points.add(userId, version, x, y, r, hit);
+        PointResult saved = points.add(userId, version, x, y, r, hit);
+        events.fire(new PointsChangedEvent(userId));
+        return saved;
     }
 
     @Transactional
@@ -53,6 +72,7 @@ public class PointService {
     @Transactional
     public void clear(Long userId) {
         points.deleteByUser(userId);
+        events.fire(new PointsChangedEvent(userId));
     }
 
     @Transactional
@@ -90,5 +110,22 @@ public class PointService {
         if (!violations.isEmpty()) {
             throw new ConstraintViolationException(violations);
         }
+    }
+
+    @Transactional
+    public List<PointOutcome> saveBatch(Long userId, List<PointRequest> requests) {
+        AreaVersion version = areaVersionRepository.findLatest();   // один раз на весь пакет
+        List<PointOutcome> out = new ArrayList<>(requests.size());
+        for (PointRequest rq : requests) {
+            double x = rq.getX();
+            double y = rq.getY().doubleValue();
+            double r = rq.getR();
+            boolean hit = HitChecker.isHit(x, y, r,
+                    version.getOffsetX(), version.getOffsetY(), version.getRotationDeg());
+            points.add(userId, version, x, y, r, hit);
+            out.add(new PointOutcome(x, y, r, hit));
+        }
+        events.fire(new PointsChangedEvent(userId));
+        return out;
     }
 }

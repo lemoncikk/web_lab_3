@@ -31,7 +31,6 @@ public class ControllerServlet extends HttpServlet {
             writeError(resp, HttpServletResponse.SC_FORBIDDEN, "Неверный CSRF-токен");
             return;
         }
-        // TODO: проверка ролей, когда появятся админские эндпоинты
 
         String path = req.getPathInfo() == null ? "" : req.getPathInfo();
         String target = switch (path) {
