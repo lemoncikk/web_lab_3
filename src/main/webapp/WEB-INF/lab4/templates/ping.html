@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР4: проверка</title>
+</head>
+<body>
+<p th:text="'Пользователь: ' + ${username}"></p>
+<p th:text="'Версий области в БД: ' + ${versions}"></p>
+<a th:href="@{/index.xhtml}">Назад в ЛР3</a>
+</body>
+</html>
