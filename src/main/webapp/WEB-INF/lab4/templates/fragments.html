@@ -11,5 +11,11 @@
         <a th:if="${currentUser.admin}" th:href="@{/admin.xhtml}">Администрирование</a>
     </p>
 </header>
+<g th:fragment="figure(c, cls)" th:class="${cls}"
+   th:attr="transform=|translate(${c.tx()} ${c.ty()}) rotate(${c.rot()})|">
+    <polygon th:attr="points=|${-c.r()} 0 0 0 0 ${-c.r()}|"></polygon>
+    <rect x="0" y="0" th:attr="width=${c.r()},height=${c.r()}"></rect>
+    <path th:attr="d=|M 0 0 L ${c.r() / 2} 0 A ${c.r() / 2} ${c.r() / 2} 0 0 0 0 ${-c.r() / 2} Z|"></path>
+</g>
 </body>
 </html>

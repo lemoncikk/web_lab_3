@@ -5,13 +5,13 @@
       xmlns:a="jakarta.faces.passthrough">
 <h:head>
     <title>Администрирование области</title>
-    <link rel="stylesheet" href="#{request.contextPath}/static/css/style.css"/>
 </h:head>
 <h:body>
     <header>
         <h2>Администрирование области</h2>
         <span>Вы вошли как <h:outputText value="#{sessionScope.authUser.username}"/></span>
         <h:outputLink value="#{request.contextPath}/index.xhtml">На главную</h:outputLink>
+        <h:outputLink value="#{request.contextPath}/lab4/compare">Сравнение версий</h:outputLink>
     </header>
 
     <h:messages id="messages" globalOnly="true" infoClass="success" errorClass="error"/>

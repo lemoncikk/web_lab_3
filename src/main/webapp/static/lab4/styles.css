@@ -1,0 +1,101 @@
+body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    font-family: sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #2b2b2b;
+    min-height: 100vh;
+}
+
+header {
+    grid-column: 1 / -1;
+    background: lightseagreen;
+    padding: 0.5rem;
+}
+header p { margin: 0.25rem 0; }
+header a { margin-left: 1rem; color: #00332f; }
+
+.info-part,
+.canvas-part,
+.form-part {
+    padding: 0.5rem;
+    min-width: 0;
+}
+.info-part { grid-column: 1; }
+.canvas-part { grid-column: 2; }
+.form-part { grid-column: 1 / -1; max-width: 40rem; }
+
+/* форма: подпись | элемент */
+form {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 1.5rem;
+    align-items: start;
+}
+.field { display: contents; }
+.field .control { display: block; }
+.field .control select { min-width: 12rem; }
+.actions { grid-column: 1 / -1; }
+
+.error { display: block; color: crimson; font-size: 0.9rem; }
+select:user-invalid,
+input:user-invalid { background: crimson; }
+
+button {
+    min-width: 5rem;
+    min-height: 2.5rem;
+    padding: 0.5em 1em;
+}
+button:hover {
+    background: lightseagreen;
+    border-style: none;
+}
+
+/* таблица */
+.table-scroll { max-height: 20rem; overflow: auto; }
+table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+td, th {
+    border-style: solid;
+    border-width: 1px;
+    padding: 10px;
+}
+#changed tbody tr { cursor: pointer; }
+#changed tr.active { background: #ffe58a; }
+
+/* график */
+.graph {
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    border: thick solid #2b2b2b;
+    background: #fff;
+    box-sizing: border-box;
+}
+.axis { stroke: #000; stroke-width: 1; }
+.tick { font-size: 10px; fill: #444; }
+
+.contour-a polygon, .contour-a rect, .contour-a path { fill: rgba(30, 100, 220, .25); stroke: #1e64dc; stroke-width: 1.5; }
+.contour-b polygon, .contour-b rect, .contour-b path { fill: rgba(230, 120, 20, .25); stroke: #e67814; stroke-width: 1.5; }
+
+.dot { cursor: pointer; }
+.dot.appeared { fill: #1a9a3a; }
+.dot.disappeared { fill: #d12c2c; }
+.dot.active { stroke: #000; stroke-width: 2.5; r: 7; }
+
+.legend .sw { display: inline-block; width: 12px; height: 12px; margin: 0 4px 0 12px; vertical-align: middle; }
+.sw-a { background: #1e64dc; }
+.sw-b { background: #e67814; }
+.sw-up { background: #1a9a3a; }
+.sw-down { background: #d12c2c; }
+
+@media (max-width: 900px) {
+    body { grid-template-columns: 1fr; }
+    .info-part, .canvas-part { grid-column: 1; }
+}

@@ -1,51 +1,53 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>ЛР4: сравнение версий</title>
+    <title>Сравнение версий</title>
+    <link rel="stylesheet" th:href="@{/static/lab4/styles.css}">
 </head>
 <body>
+<div th:replace="~{fragments :: header}"></div>
+
+<section class="form-part">
     <h1>Сравнение версий</h1>
     <form th:action="@{/lab4/compare}" th:object="${form}" method="post">
-        <p>
-            <label>
-                Версия А
+        <input type="hidden" name="_csrf" th:value="${currentUser.csrfToken}">
+        <div class="field">
+            <label for="versionA">Версия A:</label>
+            <div class="control">
                 <select th:field="*{versionA}">
-                    <option value="">-</option>
+                    <option value="">—</option>
                     <option th:each="v : ${versions}" th:value="${v.id()}"
-                            th:text="|Номер ${v.id()} от ${v.publishedAt()}|">
-
-                    </option>
+                            th:text="|${v.id()} от ${v.publishedAt()}|"></option>
                 </select>
-            </label>
-            <span th:errors="*{versionA}"></span>
-        </p>
-        <p>
-            <label>
-                Версия B
+                <span class="error" th:errors="*{versionA}"></span>
+            </div>
+        </div>
+        <div class="field">
+            <label for="versionB">Версия B:</label>
+            <div class="control">
                 <select th:field="*{versionB}">
-                    <option value="">-</option>
+                    <option value="">—</option>
                     <option th:each="v : ${versions}" th:value="${v.id()}"
-                            th:text="|Номер ${v.id()} от ${v.publishedAt()}|">
-
-                    </option>
+                            th:text="|${v.id()} от ${v.publishedAt()}|"></option>
                 </select>
-            </label>
-            <span th:errors="*{versionB}"></span>
-        </p>
-        <p>
-            <label>
-                R
+                <span class="error" th:errors="*{versionB}"></span>
+            </div>
+        </div>
+        <div class="field">
+            <label for="r">R:</label>
+            <div class="control">
                 <select th:field="*{r}">
-                    <option value="">-</option>
-                    <option th:each="i : ${#numbers.sequence(1, 5)}" th:value="${i}"
-                            th:text="${i}"></option>
+                    <option value="">—</option>
+                    <option th:each="i : ${#numbers.sequence(1, 5)}" th:value="${i}" th:text="${i}"></option>
                 </select>
-            </label>
-            <span th:errors="*{r}"></span>
-        </p>
-        <button type="submit">Сравнить</button>
+                <span class="error" th:errors="*{r}"></span>
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit">Сравнить</button>
+        </div>
     </form>
+</section>
 </body>
-<div th:replace="~{fragments :: header}"></div>
 </html>

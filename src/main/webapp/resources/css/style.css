@@ -307,20 +307,3 @@ body.auth-page header {
 .auth-card a:hover {
     text-decoration: underline;
 }
-
-/*@media (max-width: 900px) {*/
-/*    body {*/
-/*        grid-template-columns: 1fr;*/
-/*        grid-template-rows: auto;*/
-/*    }*/
-/*    .canvas-part,*/
-/*    .main-container,*/
-/*    .form-part,*/
-/*    .table-part {*/
-/*        grid-column: 1;*/
-/*        grid-row: auto;*/
-/*    }*/
-/*    .canvas-part {*/
-/*        grid-template-columns: 1fr;*/
-/*    }*/
-/*}*/

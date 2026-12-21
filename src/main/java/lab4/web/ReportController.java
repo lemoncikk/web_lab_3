@@ -26,6 +26,7 @@ public class ReportController {
         var details = reports.find(user.getId(), id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("report", details);
+        model.addAttribute("graph", GraphView.of(details));
         return "report";
     }
 }

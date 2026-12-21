@@ -1,36 +1,79 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Отчёт</title>
+    <title>Результат сравнения</title>
+    <link rel="stylesheet" th:href="@{/static/lab4/styles.css}">
 </head>
 <body>
-    <h1 th:text="|Отчёт ${report.summary().id()}|">Отчёт</h1>
-    <p th:text="|Версия А: ${report.summary().versionAId()}|"></p>
-    <p th:text="|Версия B: ${report.summary().versionBId()}|"></p>
+<div th:replace="~{fragments :: header}"></div>
+
+<section class="info-part">
+    <h1 th:text="|Отчёт ${report.summary().id()}|"></h1>
+    <p th:text="|Версия A: ${report.summary().versionAId()}, версия B: ${report.summary().versionBId()}, R = ${report.summary().r()}|"></p>
+    <p th:text="|Выполнено: ${report.summary().createdAt()}|"></p>
 
     <ul>
         <li th:text="|Всего точек: ${report.summary().total()}|"></li>
-        <li th:text="|Попаданий в обеих версиях: ${report.summary().bothHit()}|"></li>
-        <li th:text="|Промахов в обоих версиях: ${report.summary().bothMiss()}|"></li>
+        <li th:text="|Попадание в обеих: ${report.summary().bothHit()}|"></li>
+        <li th:text="|Промах в обеих: ${report.summary().bothMiss()}|"></li>
         <li th:text="|Стало попаданием: ${report.summary().appeared()}|"></li>
         <li th:text="|Стало промахом: ${report.summary().disappeared()}|"></li>
     </ul>
 
-    <table>
-        <thead>
+    <div class="table-scroll">
+        <table id="changed">
+            <thead>
             <tr><th>X</th><th>Y</th><th>Версия A</th><th>Версия B</th></tr>
-        </thead>
-        <tbody>
-            <tr th:each="p : ${report.changed()}" th:attr="data-x=${p.x()}, data-y=${p.y()}">
+            </thead>
+            <tbody>
+            <tr th:each="p, st : ${report.changed()}"
+                th:attr="data-x=${p.x()}, data-y=${p.y()}, data-index=${st.index}">
                 <td th:text="${p.x()}"></td>
                 <td th:text="${p.y()}"></td>
-                <td th:text="${p.hitA() ? 'Попадание' : 'Промах'}"></td>
-                <td th:text="${p.hitB() ? 'Попадание' : 'Промах'}"></td>
+                <td th:text="${p.hitA() ? 'попадание' : 'промах'}"></td>
+                <td th:text="${p.hitB() ? 'попадание' : 'промах'}"></td>
             </tr>
-        </tbody>
-    </table>
-    <p><a href="@{/lab4/compare"></a></p>
+            </tbody>
+        </table>
+    </div>
+
+    <p><a th:href="@{/lab4/compare}">Новое сравнение</a></p>
+</section>
+
+<section class="canvas-part">
+    <svg id="graph" class="graph" th:with="g=${graph}"
+         th:attr="viewBox=|-24 -24 ${g.size() + 48} ${g.size() + 48}|">
+        <g th:replace="~{fragments :: figure(${g.a()}, 'contour-a')}"></g>
+        <g th:replace="~{fragments :: figure(${g.b()}, 'contour-b')}"></g>
+
+        <line class="axis" th:attr="x1=0,y1=${g.center()},x2=${g.size()},y2=${g.center()}"></line>
+        <line class="axis" th:attr="x1=${g.center()},y1=0,x2=${g.center()},y2=${g.size()}"></line>
+
+        <g th:each="i : ${#numbers.sequence(-g.extent(), g.extent())}" th:if="${i != 0}">
+            <line class="axis"
+                  th:attr="x1=${g.center() + i * g.scale()},y1=${g.center() - 4},x2=${g.center() + i * g.scale()},y2=${g.center() + 4}"></line>
+            <text class="tick" th:text="${i}"
+                  th:attr="x=${g.center() + i * g.scale() - 3},y=${g.center() + 16}"></text>
+            <line class="axis"
+                  th:attr="x1=${g.center() - 4},y1=${g.center() - i * g.scale()},x2=${g.center() + 4},y2=${g.center() - i * g.scale()}"></line>
+            <text class="tick" th:text="${i}"
+                  th:attr="x=${g.center() + 8},y=${g.center() - i * g.scale() + 4}"></text>
+        </g>
+
+        <circle th:each="d : ${g.dots()}" r="4"
+                th:class="${d.appeared()} ? 'dot appeared' : 'dot disappeared'"
+                th:attr="cx=${d.cx()},cy=${d.cy()},data-index=${d.index()}"></circle>
+    </svg>
+
+    <p class="legend">
+        <span class="sw sw-a"></span> версия A
+        <span class="sw sw-b"></span> версия B
+        <span class="sw sw-up"></span> стало попаданием
+        <span class="sw sw-down"></span> стало промахом
+    </p>
+</section>
+
+<script type="module" th:src="@{/static/lab4/report.js}"></script>
 </body>
-<div th:replace="~{fragments :: header}"></div>
 </html>

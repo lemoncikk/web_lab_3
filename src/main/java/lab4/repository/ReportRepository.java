@@ -66,7 +66,7 @@ public class ReportRepository {
     public List<ReportSummary> findByUser(long userId) {
         return jdbc.query("select id, version_a_id, version_b_id, r, created_at, " +
                         "total_points, both_hit, both_miss, appeared, disappeared " +
-                        "from comparison_report where user_id = ?" +
+                        "from comparison_report where user_id = ? " +
                 "order by created_at desc, id desc",
                 (rs, i) -> new ReportSummary(
                         rs.getLong("id"),

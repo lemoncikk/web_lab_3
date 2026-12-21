@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёты</title>
+    <link rel="stylesheet" th:href="@{/static/lab4/styles.css}">
+    <script type="module" th:src="@{/static/lab4/reports.js}" defer></script>
+</head>
+<div th:replace="~{fragments :: header}"></div>
+<body>
+    <section class="page-part">
+        <h1>Отчёты</h1>
+
+        <h2>Общая статистика</h2>
+        <ul>
+            <li th:text="|Сравнений выполнено: ${stats.reportCount()}|"></li>
+            <li th:text="|Проверено точек: ${stats.totalPoints()}|"></li>
+            <li th:text="|Переходов промах в попадание: ${stats.appeared()}|"></li>
+            <li th:text="|Переходов попадание в промах: ${stats.disappeared()}|"></li>
+            <li th:text="${lastCleared != null} ? |Последняя очистка: ${lastCleared}| : 'Очистка ещё не выполнялась'"></li>
+        </ul>
+
+        <button type="button" id="clear-open">Очистить мои отчёты</button>
+
+        <h2>Мои сравнения</h2>
+        <p th:if="${rows.isEmpty()}">Отчётов пока нет. <a th:href="@{/lab4/compare}">Сделать сравнение</a></p>
+        <table th:unless="${rows.isEmpty()}">
+            <thead>
+            <tr><th>Версия A</th><th>Версия B</th><th>R</th><th>Дата запуска</th><th>Результат</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${rows}">
+                <td th:text="|№${row.versionAId()}|"></td>
+                <td th:text="|№${row.versionBId()}|"></td>
+                <td th:text="${row.r()}"></td>
+                <td th:text="${row.createdAt()}"></td>
+                <td><a th:href="@{/lab4/reports/{id}(id=${row.id()})}">Открыть карту</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <dialog id="clear-dialog">
+        <form th:action="@{/lab4/reports/clear}" method="post" class="dialog-form">
+            <p>Удалить все ваши отчёты? Это действие нельзя отменить.</p>
+            <div class="dialog-actions">
+                <button type="button" id="clear-cancel">Отмена</button>
+                <button type="submit">Очистить</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
