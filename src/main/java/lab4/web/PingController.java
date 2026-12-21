@@ -1,6 +1,7 @@
 package lab4.web;
 
 import jakarta.servlet.http.HttpSession;
+import lab4.repository.VersionRepository;
 import model.AuthUser;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
@@ -11,9 +12,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class PingController {
 
     private final JdbcTemplate jdbc;
+    private final VersionRepository verRep;
 
-    public PingController(JdbcTemplate jdbc) {
+    public PingController(JdbcTemplate jdbc, VersionRepository verRep) {
         this.jdbc = jdbc;
+        this.verRep = verRep;
     }
 
     @GetMapping("/ping")
@@ -22,6 +25,7 @@ public class PingController {
         model.addAttribute("username", user.getUsername());
         model.addAttribute("versions",
                 jdbc.queryForObject("select count(*) from area_version", Integer.class));
+        model.addAttribute("versionOptions", verRep.findOptions());
         return "ping";
     }
 }

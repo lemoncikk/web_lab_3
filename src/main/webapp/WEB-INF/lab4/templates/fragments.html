@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+    <p>Ведмедюк Антон, группа P3212, вариант 8777531</p>
+    <p th:if="${currentUser != null}">
+        <span th:text="${currentUser.username}"></span>
+        <a th:href="@{/index.xhtml}">Основное приложение</a>
+        <a th:href="@{/lab4/reports}">Отчёты</a>
+        <a th:href="@{/lab4/compare}">Сравнение версий</a>
+        <a th:if="${currentUser.admin}" th:href="@{/admin.xhtml}">Администрирование</a>
+    </p>
+</header>
+</body>
+</html>

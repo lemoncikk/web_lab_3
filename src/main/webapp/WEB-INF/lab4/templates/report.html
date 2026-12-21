@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт</title>
+</head>
+<body>
+    <h1 th:text="|Отчёт ${report.summary().id()}|">Отчёт</h1>
+    <p th:text="|Версия А: ${report.summary().versionAId()}|"></p>
+    <p th:text="|Версия B: ${report.summary().versionBId()}|"></p>
+
+    <ul>
+        <li th:text="|Всего точек: ${report.summary().total()}|"></li>
+        <li th:text="|Попаданий в обеих версиях: ${report.summary().bothHit()}|"></li>
+        <li th:text="|Промахов в обоих версиях: ${report.summary().bothMiss()}|"></li>
+        <li th:text="|Стало попаданием: ${report.summary().appeared()}|"></li>
+        <li th:text="|Стало промахом: ${report.summary().disappeared()}|"></li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr><th>X</th><th>Y</th><th>Версия A</th><th>Версия B</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${report.changed()}" th:attr="data-x=${p.x()}, data-y=${p.y()}">
+                <td th:text="${p.x()}"></td>
+                <td th:text="${p.y()}"></td>
+                <td th:text="${p.hitA() ? 'Попадание' : 'Промах'}"></td>
+                <td th:text="${p.hitB() ? 'Попадание' : 'Промах'}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <p><a href="@{/lab4/compare"></a></p>
+</body>
+<div th:replace="~{fragments :: header}"></div>
+</html>

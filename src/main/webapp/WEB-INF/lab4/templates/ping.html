@@ -8,5 +8,8 @@
 <p th:text="'Пользователь: ' + ${username}"></p>
 <p th:text="'Версий области в БД: ' + ${versions}"></p>
 <a th:href="@{/index.xhtml}">Назад в ЛР3</a>
+<ul>
+    <li th:each="v : ${versionOptions}" th:text="'Версия ' + ${v.id()} + ' от ' + ${v.publishedAt()}"></li>
+</ul>
 </body>
 </html>
