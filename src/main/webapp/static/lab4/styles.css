@@ -27,7 +27,6 @@ header a { margin-left: 1rem; color: #00332f; }
 .canvas-part { grid-column: 2; }
 .form-part { grid-column: 1 / -1; max-width: 40rem; }
 
-/* форма: подпись | элемент */
 form {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -53,7 +52,6 @@ button:hover {
     border-style: none;
 }
 
-/* таблица */
 .table-scroll { max-height: 20rem; overflow: auto; }
 table {
     table-layout: fixed;
@@ -69,7 +67,6 @@ td, th {
 #changed tbody tr { cursor: pointer; }
 #changed tr.active { background: #ffe58a; }
 
-/* график */
 .graph {
     width: 100%;
     max-width: 720px;
